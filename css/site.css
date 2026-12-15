@@ -148,3 +148,27 @@ header,footer,button,#print,.cv>a:last-child,.skip{display:none}
 .cap-list a{font-weight:bold;border-bottom:1px solid var(--accent);padding-bottom:4px}
 @media(max-width:740px){.cap-list summary{grid-template-columns:32px 1fr 28px}.cap-list details>div{padding-left:32px}.tactical .hero:before{mask-image:linear-gradient(black,transparent 72%)}.tactical .label{letter-spacing:.7px}}
 @media(prefers-reduced-motion:reduce){.cap-list details>div{animation:none}}
+
+.cv .development { clear:both; break-inside:avoid }
+.cv .development article {
+  border:0;
+  border-inline-start:3px solid var(--accent);
+  padding:clamp(16px,2vw,28px);
+  background:var(--panel);
+}
+.cv .development .label:before { display:none }
+.cv .development p:last-child { margin-bottom:0 }
+@media print {
+  .cv .development article { background:transparent; padding:5px 12px }
+  .cv .development h3 { margin:4px 0 }
+}
+.cv .development dl { display:grid; grid-template-columns:35% 1fr; gap:12px 20px; line-height:1.45 }
+.cv .development dt { font-weight:600 }
+.cv .development dd { margin:0; color:var(--sub) }
+@media screen and (max-width:740px) {
+  .cv .development dl { display:block }
+  .cv .development dd { margin:4px 0 14px }
+}
+@media print {
+  .cv .development dl { font-size:10pt; gap:4px 12px; margin:6px 0 }
+}

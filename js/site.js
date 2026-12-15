@@ -41,6 +41,17 @@ function home(){return `<div class="hero"><div class="visual"></div><div class="
 <section id="contact"><small class="label">Contact · Ontario, Canada</small><h2>Let's talk<span>.</span></h2>${tac?'<p>Start with a general description of your project. Please keep confidential and controlled information out of email. Client work covered by NDAs stays private.</p>':''}${mail}</section>`}
 function resume(){return `<section class="cv"><button class="primary" id="print">Print / Save PDF ${doc}</button>${photo}<small class="label">${data.name} / Résumé</small><h1>Mario Ruiz<span>.</span></h1><h3>Founder & Lead Industrial Designer · M33 Design Studio</h3><p>${data.summary}</p>${mail} · <a href="tel:+14378783936">437 878 3936</a> · <a href="https://www.linkedin.com/in/marioruiz3d/">LinkedIn ↗</a>
 <h2>Experience</h2>${experience.map(([date,title,company,general,special])=>`<article><small>${date}</small><h3>${title}</h3><b>${company}</b><p>${tac&&special?special:general}</p></article>`).join('')}
+<div class="development">
+  <h2>Professional Development</h2>
+  <article>
+    <small class="label">${development.status}</small>
+    <h3>${development.title}</h3>
+    <p>${development.study}</p>
+    <dl>${development.courses.map(([course,focus])=>`<dt>${course}</dt><dd>${focus}</dd>`).join('')}</dl>
+    <p><b>Next steps</b> · ${development.next}</p>
+    <p><b>Project goal</b> · ${tac ? development.tactical : development.studio}</p>
+  </article>
+</div>
 <h2>Education</h2>${education.map(e=>'<p>'+e+'</p>').join('')}<h2>Toolkit</h2><p>${data.tools}</p><h3>Languages</h3><p>English · Spanish · Portuguese · French · Italian</p><a href="#home">← Back to studio</a></section>`}
 function render(){
  const parts=location.hash.slice(1).split('/');
