@@ -172,3 +172,71 @@ header,footer,button,#print,.cv>a:last-child,.skip{display:none}
 @media print {
   .cv .development dl { font-size:10pt; gap:4px 12px; margin:6px 0 }
 }
+
+#contact .division-link,.return{font:inherit;letter-spacing:inherit;border-bottom:2px solid var(--accent)}
+.assurance-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px 6vw}
+.assurance-grid>div{border-top:1px solid var(--line);padding-top:14px}
+.assurance-grid p{max-width:58ch;margin:14px 0}
+.cv-bar,.contacts,.tools{display:flex;align-items:center;flex-wrap:wrap;gap:14px}
+.cv-bar{justify-content:space-between;margin-bottom:24px}
+.cv .tools{padding:0;gap:7px;list-style:none}
+.tools li{font-size:14px;border:1px solid var(--line);padding:6px 9px;border-radius:4px}
+.cv small,.assurance small,.hero .label{font-size:13px;letter-spacing:1px}
+.school{break-inside:avoid}
+.school b,.school small{display:block;margin:6px 0;line-height:1.35}
+.contacts a{font-weight:600;border-bottom:1px solid var(--accent);padding-bottom:3px}
+@media screen {
+.cv{max-width:1440px;padding-block:clamp(28px,4vw,72px)}
+.cv .profile{display:grid;grid-template-columns:24% 1fr;gap:4vw;align-items:center;padding:clamp(22px,3vw,50px);background:var(--panel);position:relative;isolation:isolate;overflow:hidden;border-top:3px solid var(--accent)}
+.cv .profile .portrait{float:none;margin:0;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%}
+.cv h1{font-size:clamp(48px,5.5vw,88px);margin:0 0 16px}
+.cv .profile h3{margin:0;line-height:1.2}
+.cv .profile p{max-width:68ch;margin:16px 0 22px}
+.cv-columns{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);gap:6vw}
+.cv-columns aside{padding-left:3vw;border-left:1px solid var(--line);margin-top:48px}
+.cv aside h2:first-child{margin-top:0}
+.cv h2{font-size:clamp(30px,3vw,48px);margin-bottom:26px}
+.cv article.position{position:relative;padding:24px 0 22px 24px}
+.position:before{content:'';position:absolute;top:30px;left:0;background:var(--accent);width:8px;height:8px}
+.position p,.school p{margin:8px 0 0}
+.cv aside h3{font-size:20px;margin-top:28px}
+.school{padding:12px 0;border-top:1px solid var(--line)}
+.cv .school p{font-size:16px}
+.cv .development dl{grid-template-columns:26% 1fr;margin-top:24px}
+.return{display:inline-block;margin-top:32px}
+.tactical .profile:before,.tactical #services:before{content:'';position:absolute;inset:-8%;background:url(../assets/images/field.svg) repeat;mask-image:linear-gradient(110deg,transparent 26%,black);opacity:.16;z-index:-1;pointer-events:none}
+.tactical #services{isolation:isolate;position:relative;overflow:hidden}
+.tactical .hero:before{opacity:.32}
+.tactical .hero:after{content:'';position:absolute;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(90deg,transparent 45%,#c6d6ac30 50%,transparent 55%);transform:translateX(-65%);animation:sweep 4s ease-out both}
+@keyframes sweep{to{transform:translateX(70%)}}
+@keyframes terrain-shift{to{transform:translate(3%,2%) scale(1.05)}}
+.tactical .profile:before,.tactical #services:before,.tactical .hero:before,.tactical #contact:before{animation:terrain-shift 18s ease-in-out infinite alternate;transform:scale(1.1)}
+.tactical #contact{overflow:hidden}
+@media(max-width:900px){
+ .cv-columns{grid-template-columns:1fr;gap:0}
+ .cv-columns aside{padding:0;border:0;margin-top:24px}
+ .cv .profile{grid-template-columns:26% 1fr;align-items:start}
+}
+@media(max-width:740px){
+ .assurance-grid,.cv .profile{display:block}
+ .cv .profile .portrait{width:96px;margin-bottom:20px}
+ .cv .profile h1{font-size:clamp(38px,10vw,54px)}
+ .cv .contacts{font-size:15px;gap:12px}
+ .cv .label,.hero .label{font-size:12px}
+ .assurance-grid>div{margin-bottom:26px}
+ .hero{padding-bottom:260px}
+ .hero .visual{background-size:100% 100%,auto 45%}
+}
+}
+@media(prefers-reduced-motion:reduce){*::before,*::after{animation:none!important}}
+@media print{
+ .cv-bar{margin-bottom:12px}
+ .cv .contacts{clear:both}
+ .cv .profile{break-inside:avoid}
+ .cv .school{display:grid;grid-template-columns:22% 48% 30%;align-items:center}
+ .cv .school small,.cv .school b{font-size:10pt;margin:3px 0}
+ .cv .tools li{font-size:10pt;border:none;padding:0 4px 0 0}
+ .cv .tools{margin:6px 0}
+ .cv .position small,.cv .label{font-size:10pt}
+ .cv h3{break-after:avoid}
+}

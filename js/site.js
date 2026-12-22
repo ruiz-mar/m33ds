@@ -33,25 +33,40 @@ function capabilities(){
  <div class="cap-list">${data.services.map(([title,body,outputs],i)=>`<details ${i===0?'open':''}><summary><small>0${i+1}</small>${title}</summary><div><p>${body}</p><b>Typical deliverables</b><p>${outputs}</p><a href="mailto:${data.email}?subject=${encodeURIComponent('M33 Tactical — '+title)}">Discuss this service ↗</a></div></details>`).join('')}</div></section>
  <section id="services"><small class="label">Working with M33</small><h2>Project process<span>.</span></h2>
  <div class="row"><small>01</small><h3>Define the scope</h3><p>Share a non-sensitive overview. We agree on deliverables, milestones and how to handle confidential information.</p></div>
- <div class="row"><small>02</small><h3>Review the work</h3><p>Review materials, drawings or samples with your team at agreed checkpoints. Record decisions and flag cost or schedule changes.</p></div>
- <div class="row"><small>03</small><h3>Hand over the files</h3><p>Receive the agreed files, revision history and a list of open items for your engineering or production team.</p></div></section>`
+ <div class="row"><small>02</small><h3>Review the work</h3><p>We check samples against drawings and agreed acceptance criteria. We record deviations, review corrective actions and flag cost or schedule changes.</p></div>
+ <div class="row"><small>03</small><h3>Hand over the files</h3><p>Receive the agreed files, revision history and a list of open items for your engineering or production team.</p></div></section>
+ <section class="assurance"><small class="label">Working arrangements</small><h2>Confidential projects<span>.</span></h2>
+ <div class="assurance-grid">
+ <div><h3>Client confidentiality</h3><p>We treat all client work as confidential. We do not publish defence project samples, drawings or client details. We can discuss relevant methods and deliverables without disclosing another client’s work.</p></div>
+ <div><h3>On-site or remote</h3><p>We work on-site or remotely through a client-approved secure VPN. We agree on access and file handling before work begins. Project files stay on approved local systems, with no cloud storage or transfers to public AI tools.</p></div>
+ <div><h3>Specifications & sourcing</h3><p>We follow the MIL-SPEC and other standards specified in each contract. We’re familiar with Canadian Department of National Defence (DND) requirements and U.S. Berry Amendment sourcing rules. We can support contractors on NATO programmes, subject to contract and access requirements.</p></div>
+ <div><h3>Quality & accountability</h3><p>We use AI to automate routine tasks with non-confidential data. A designer reviews the output and retains responsibility for every drawing, material decision and revision we deliver.</p></div>
+ </div></section>`
 }
 function home(){return `<div class="hero"><div class="visual"></div><div class="copy"><small class="label">${data.label}</small><h1>${data.title}<span>.</span></h1><p>${data.intro}</p><div class="actions"><a class="primary" href="#portfolio">${tac?'Explore capabilities':'View portfolio'} ${arrow}</a><a class="secondary" href="#resume">${doc} Résumé</a></div></div><div class="bottom"><a href="#portfolio">${icon('M12 2V21M5 14L12 21 19 14')} Scroll to explore</a><small>${data.material}</small></div></div>${tac?capabilities():`${works()}
 <section id="services"><small class="label">Capabilities</small><h2>Services<span>.</span></h2>${data.services.map(([a,b],i)=>`<div class="row"><small>0${i+1}</small><h3>${a}</h3><p>${b}</p></div>`).join('')}<p><b>Toolkit</b> &nbsp; ${data.tools}</p></section>
 ` }<section id="about">${photo}<div><small class="label">About the founder</small><h2>Mario Ruiz<span>.</span></h2><b>Founder & Lead Industrial Designer</b><p>${data.bio}</p><a class="primary" href="#resume">View résumé ${arrow}</a></div></section>
-<section id="contact"><small class="label">Contact · Ontario, Canada</small><h2>Let's talk<span>.</span></h2>${tac?'<p>Start with a general description of your project. Please keep confidential and controlled information out of email. Client work covered by NDAs stays private.</p>':''}${mail()}</section>`}
-function resume(){return `<section class="cv"><button class="primary" id="print">Print / Save PDF ${doc}</button>${photo}<small class="label">${data.name} / Résumé</small><h1>Mario Ruiz<span>.</span></h1><h3>Founder & Lead Industrial Designer · M33 Design Studio</h3><p>${data.summary}</p>${mail()} · <a href="tel:+14378783936">437 878 3936</a> · <a href="https://www.linkedin.com/in/marioruiz3d/">LinkedIn ↗</a>
-<h2>Experience</h2>${experience.map(([date,title,company,general,special])=>`<article><small>${date}</small><h3>${title}</h3><b>${company}</b><p>${tac&&special?special:general}</p></article>`).join('')}
-<div class="development">
-  <h2>Professional Development</h2>
-  <article>
-    <small class="label">${development.status}</small>
-    <h3>${development.title}</h3>
-    <p>${tac ? development.tactical : development.studio}</p>
-    <dl>${development.courses.map(([course,focus])=>`<dt>${course}</dt><dd>${focus}</dd>`).join('')}</dl>
-  </article>
-</div>
-<h2>Education</h2>${education.map(e=>'<p>'+e+'</p>').join('')}<h2>Toolkit</h2><p>${data.tools}</p><h3>Languages</h3><p>English · Spanish · Portuguese · French · Italian</p><a href="#home">← Back to studio</a></section>`}
+<section id="contact"><small class="label">Contact · Ontario, Canada</small><h2>Let's talk<span>.</span></h2>${tac?'<p>Start with a general description of your project. Please keep confidential and controlled information out of email.</p>':'<p>For defence consultancy, field apparel and sewn equipment, <a class="division-link" href="tactical/">visit M33 Tactical</a>.</p>'}${mail()}</section>`}
+function resume(){
+ const roles=experience.map(([date,title,company,general,special])=>`<article class="position"><small>${date}</small><h3>${title}</h3><b>${company}</b><p>${tac&&special?special:general}</p></article>`).join('');
+ const schools=education.map(entry=>{const [program,school,years]=entry.split(' · ');return `<div class="school"><small>${years}</small><b>${program}</b><p>${school}</p></div>`}).join('');
+ return `<section class="cv">
+ <div class="cv-bar"><small class="label">M33 ${data.name} / Résumé</small><button class="primary" id="print">Print / Save PDF ${doc}</button></div>
+ <div class="profile">${photo}<div><h1>Mario Ruiz<span>.</span></h1>
+ <h3>${tac?'Technical Product Developer · Defence Soft Goods':'Industrial Designer & Technical Product Developer'}</h3>
+ <p>${data.summary}</p>
+ <div class="contacts">${mail()}<a href="tel:+14378783936">437 878 3936</a><a href="https://www.linkedin.com/in/marioruiz3d/">LinkedIn</a></div></div></div>
+ <div class="cv-columns"><div><h2>Experience<span>.</span></h2>${roles}</div>
+ <aside><h2>Expertise<span>.</span></h2><p>${tac?'Defence textiles, supplier coordination, sample testing and production documentation.':'Product design, material selection, digital prototyping and design for manufacture.'}</p>
+ <h3>Toolkit</h3><ul class="tools">${data.tools.split(' · ').map(t=>'<li>'+t+'</li>').join('')}</ul>
+ ${tac?'<h3>Standards familiarity</h3><p>Canadian DND specifications, MIL-SPEC and U.S. Berry Amendment sourcing requirements.</p>':''}
+ <h2>Education<span>.</span></h2>${schools}
+ <h3>Languages</h3><p>English · Spanish · Portuguese · French · Italian</p></aside></div>
+ <div class="development"><h2>Professional development<span>.</span></h2><article><small class="label">${development.status}</small>
+ <h3>${development.title}</h3><p>${tac?development.tactical:development.studio}</p>
+ <dl>${development.courses.map(([course,focus])=>`<dt>${course}</dt><dd>${focus}</dd>`).join('')}<dt>Planned specialisation</dt><dd>${development.planned}</dd></dl></article></div>
+ <a class="return" href="#home">Back to M33 ${data.name}</a></section>`
+}
 function render(){
  const parts=location.hash.slice(1).split('/');
  tac=tacticalEnabled&&(parts[0]==='tactical'||(pathTactical&&parts[0]!=='studio'));
