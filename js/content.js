@@ -1,20 +1,24 @@
 // Set tacticalEnabled to false to remove the mode switch and disable the tactical view.
 const tacticalEnabled = true;
 const studio = {
- name:'Design Studio', label:'Independent design studio', title:'Industrial design<br>& development', 
- intro:'I’m Mario Ruiz, founder and lead industrial designer at M33 Design Studio. I take products from first sketch to production.',
+ email:'mario@m33ds.com', name:'Design Studio', label:'Independent design studio', title:'Industrial design<br>& development',
+ intro:'I’m Mario Ruiz, founder of M33 Design Studio. I develop outdoor apparel, carry gear and industrial products, from the first CAD model to the production floor.',
  material:'Form study  /  Layered felt', 
- bio:'I’m an industrial designer and product developer based in Ontario. I’ve worked on automotive production, acoustic lighting and sewn products. The part I enjoy most is taking a design to the shop floor and seeing what changes when someone builds it. I’m now specializing in technical product development for apparel and soft goods, combining CAD experience with patternmaking and sewing.',
- work:[['Acoustic & lighting systems','Architectural products','Explore how folded PET felt, lighting and mounting hardware work together in a modular system.'],['Automotive production support','Manufacturing','Show how CAD drawings and cut files translate into repeatable fabrication.'],['AI-assisted design workflows','Digital development','Trace a concept from early visual exploration through a CAD review.']],
- services:[['Industrial design','Sketches, form studies, material selection and 3D CAD for new products.'],['Product development','Prototyping, supplier coordination, design for manufacture and production drawings.'],['3D visualization','Product renderings and motion studies for design reviews and presentations.'],['Design consulting','Workflow reviews, CAD selection and practical uses of AI in development.']],
+ bio:'I’m an industrial designer and technical product developer based in Ontario. At Magna, I worked alongside operators to resolve fit issues. At Ezobord and Ayrsonics, I led the development of folded felt lighting systems. Today I bring that same attention to fit and fabrication to outdoor gear and apparel, where a change in seam placement can affect both freedom of movement and how a garment goes together.',
+ work:[
+  ['Field jacket','Outerwear concept','How can a jacket accommodate layers without restricting reach? My design study focuses on sleeve shape, shoulder seams and pocket access when wearing a pack.','The next step is to compare the CLO 3D pattern with a sewn sample and record fit changes in a technical pack.'],
+  ['Modular carry pouch','Equipment concept','This compact pouch study considers how to keep small items accessible without adding bulk to a pack. The design centres on the opening, the attachment points and the way the fabric folds at the corners.','A sample build will help assess closure access, seam bulk and the order of assembly.'],
+  ['Folded felt lighting','Architectural textiles','At Ezobord and Ayrsonics, I led the development of modular acoustic lighting. A flat sheet of PET felt folded into a shade around an LED assembly and custom mounting brackets.','I modelled the brackets, laid out the felt components for CNC cutting and tested physical folds on the production floor to check how the shade held its shape.']
+ ],
+ services:[['Industrial design','Sketches, form studies, material selection and 3D CAD for new products.'],['Product development','Prototyping, supplier coordination, design for manufacture and production drawings.'],['Apparel & soft goods','Material and hardware selection, digital pattern development, sample reviews and technical packs for sewn products.'],['Design consulting','Workflow reviews, CAD selection and practical uses of AI in development.']],
  summary:'Industrial designer and product developer specializing in technical apparel and soft goods. I draw on experience in automotive manufacturing, architectural products and defence textiles to connect CAD and prototyping with production documentation.',
  tools:'Rhino · SolidWorks · AutoCAD · KeyShot · Blender · Adobe Creative Cloud · CLO 3D'
 };
 const tactical = {
- name:'Tactical',label:'Defence contractor support · Canada',title:'Defence soft goods<br>& apparel',
+ email:'tactical@m33ds.com', name:'Tactical',label:'Defence contractor support · Canada',title:'Defence soft goods<br>& apparel',
  intro:'M33 helps defence contractors develop field garments and sewn equipment, from material selection and sourcing to prototype testing and production support.',
  material:'Material study  /  Technical shell',
- bio:'At Tulmar Safety Systems, I worked with engineering, quality and sewing teams to turn requirements into samples, test reports and production documents. At M33, I’m building on that experience as a technical product developer focused on defence soft goods and field apparel. My current focus is how pattern shape, material choice and seam construction affect fit and repeatability.',
+ bio:'I’m Mario Ruiz, an industrial designer and technical product developer based in Ontario. At Tulmar Safety Systems, I worked with engineering, sewing and quality teams on defence textiles. I translated requirements into patterns and bills of materials, coordinated sample builds and documented test results. At M33 Tactical, I help contractors resolve material, fit and assembly questions before production.',
  services:[
  ['Product design & consulting','Translate a brief into design options for garments, bags or sewn assemblies. Review construction, cost and manufacturing constraints before committing to a prototype.','Concept sketches, feasibility review and development plan'],
  ['Material selection','Compare fabrics, coatings, webbing, closures and hardware against intended use, construction methods, availability and cost.','Material comparison, sample requests and proposed bill of materials'],
@@ -24,7 +28,7 @@ const tactical = {
  ['Testing & quality support','Plan checks against agreed requirements. Coordinate seam, leak and environmental testing, document results and track issues through retesting.','Test plan, results summary and corrective action log'],
  ['Manufacturing support','Prepare production information and work with operators to resolve assembly problems during the transition from sample to production.','Technical packs, cut layouts and inspection checklists']
  ],
- summary:'Technical product developer with experience in defence soft goods and technical textiles. I support engineering and sewing teams with material selection, sourcing, CAD, prototyping and testing. My current professional development focuses on digital patternmaking for field apparel.',
+ summary:'Technical product developer specialising in defence textiles and sewn equipment. I coordinate sourcing, prototype builds and testing with engineering, sewing and quality teams, then translate sample findings into revised drawings, cut layouts and production instructions.',
  tools:'CLO 3D · Lectra · Rhino · SolidWorks · Technical packs · Bills of materials · Production layouts'
 };
 const experience=[
@@ -35,15 +39,13 @@ const experience=[
  ['2008 – 2020','Earlier roles','Design, instruction and operations','Worked across merchandising, visualization, design software instruction and product development.']
 ];
 const development = {
-  title: 'Digital Patternmaking & Technical Apparel',
-  status: '2026–Present · In progress',
-  study: 'I’m investing in self-funded training and hands-on sewing practice to deepen my skills as a technical product developer for apparel and soft goods.',
+  title: 'Technical apparel & digital pattern development',
+  status: '2026–Present',
+  studio: 'I’m extending my industrial design practice into outerwear, using CLO 3D to evaluate how pattern changes affect fit before cutting fabric.',
+  tactical: 'My current focus is field apparel. I use CLO 3D to assess how changes to the pattern affect reach and fit over layers before committing to a sewn sample.',
   courses: [
-    ['Skillshare · Nino Via', 'Patternmaking fundamentals, including drafting a basic bodice from measurements.'],
-    ['Udemy · Digital patternmaking in CLO 3D', 'Drafting 2D patterns and evaluating garment fit in 3D.']
-  ],
-  next: 'Sleeve drafting, pattern corrections, full-scale printing and sample construction, followed by grading and production documentation.',
-  studio: 'Take an outerwear design from a digital pattern to a sewn sample, check the fit and document revisions in a technical pack.',
-  tactical: 'Develop a field jacket prototype, compare the sewn sample with the CLO 3D model and document seam construction, fit and material choices for production.'
+    ['Pattern engineering', 'Drafting garment blocks from body measurements and adjusting pattern geometry for fit. Coursework with Nino Via on Skillshare.'],
+    ['Digital prototyping', 'Developing 2D patterns in CLO 3D and reviewing the simulated garment for tension and ease. Selected Udemy coursework.']
+  ]
 };
 const education=['Bachelor of Industrial Design, Product and Automotive · Humber College · 2016–2020','Industrial Design, Textiles · Sheridan College · 2015–2016','Advanced Diploma in VCA, Graphic Design and Marketing · Sheridan College · 2012–2015','Industrial Engineering studies · University of Waterloo · 2006–2009'];
