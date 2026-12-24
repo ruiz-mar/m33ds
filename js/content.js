@@ -16,7 +16,7 @@ const studio = {
 };
 const tactical = {
  email:'tactical@m33ds.com', name:'Tactical',label:'Defence contractor support · Canada',title:'Defence soft goods<br>& apparel',
- intro:'M33 provides design consultancy and product development for defence contractors. We take field apparel and sewn equipment from specification to tested samples and production documentation.',
+ intro:'We develop field apparel and sewn equipment for defence contractors. We turn requirements into patterns, tested samples and production tech packs.',
  material:'Material study  /  Technical shell',
  bio:'I’m Mario Ruiz, an industrial designer and technical product developer based in Ontario. At Tulmar Safety Systems, I worked with engineering, sewing and quality teams on defence textiles. I translated requirements into patterns and bills of materials, coordinated sample builds and documented test results. At M33 Tactical, I help contractors resolve material, fit and assembly questions before production.',
  services:[

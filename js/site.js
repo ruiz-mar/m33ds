@@ -1,9 +1,11 @@
 const $=s=>document.querySelector(s), root=document.documentElement;
 const standalone=location.protocol==='file:';
 const pathTactical=/\/tactical\/(index.html)?$/.test(location.pathname);
-const asset=pathTactical?'../':'';
+const pathStudio=/\/studio\/(index.html)?$/.test(location.pathname);
+const asset=pathTactical||pathStudio?'../':'';
+const fieldDefault=!pathStudio && tacticalEnabled;
 let tac, data, page, preference;
-try{preference=localStorage.getItem(pathTactical?'m33-field-theme':'m33-theme')}catch{}
+try{preference=localStorage.getItem(fieldDefault?'m33-field-theme':'m33-theme')}catch{}
 const icon=d=>'<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="'+d+'"/></svg>';
 const arrow=icon('M5 19 19 5M5 5H19V19'), doc=icon('M5 2H15L20 7V22H5ZM14 2V8H20M8 12H17M8 16H15');
 function theme(){
@@ -12,11 +14,11 @@ function theme(){
  $('#theme').setAttribute('aria-pressed',dark);
  $('#theme').innerHTML=icon(dark?'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2':'M21 14A9.5 9.5 0 0 1 10 3 9 9 0 1 0 21 14Z');
 }
-$('#theme').onclick=()=>{preference=root.classList.contains('dark')?'light':'dark';theme();try{localStorage.setItem(pathTactical?'m33-field-theme':'m33-theme',preference)}catch{}};
+$('#theme').onclick=()=>{preference=root.classList.contains('dark')?'light':'dark';theme();try{localStorage.setItem(fieldDefault?'m33-field-theme':'m33-theme',preference)}catch{}};
 function menu(show){$('#nav').classList.toggle('open',show);$('#menu').setAttribute('aria-expanded',show);$('#menu').textContent=show?'×':'☰'}
 $('#menu').onclick=()=>menu(!$('#nav').classList.contains('open'));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
-const photo='<img class="portrait" src="'+asset+'assets/images/Mario_profile1.webp" alt="Mario Ruiz">';
+const photo='<img class="portrait" loading="lazy" decoding="async" src="'+asset+'assets/images/Mario_profile1.webp" alt="Mario Ruiz">';
 function mail(){return `<a href="mailto:${data.email}">${data.email}</a>`}
 // Original concept sketches for the portfolio, in the same order as studio.work.
 function study(i){
@@ -43,14 +45,14 @@ function capabilities(){
  <div><h3>Quality & accountability</h3><p>We use AI to automate routine tasks with non-confidential data. A designer reviews the output and retains responsibility for every drawing, material decision and revision we deliver.</p></div>
  </div></section>`
 }
-function home(){return `<div class="hero"><div class="visual"></div><div class="copy"><small class="label">${data.label}</small><h1>${data.title}<span>.</span></h1><p>${data.intro}</p><div class="actions"><a class="primary" href="#portfolio">${tac?'Explore capabilities':'View portfolio'} ${arrow}</a><a class="secondary" href="#resume">${doc} Résumé</a></div></div><div class="bottom"><a href="#portfolio">${icon('M12 2V21M5 14L12 21 19 14')} Scroll to explore</a><small>${data.material}</small></div></div>${tac?capabilities():`${works()}
+function home(){return `<div class="hero" id="home"><div class="visual"></div><div class="copy"><small class="label">${data.label}</small><h1>${data.title}<span>.</span></h1><p>${data.intro}</p><div class="actions"><a class="primary" href="#portfolio">${tac?'Explore capabilities':'View portfolio'} ${arrow}</a><a class="secondary" href="#resume">${doc} Résumé</a></div></div><div class="bottom"><a href="#portfolio">${icon('M12 2V21M5 14L12 21 19 14')} Scroll to explore</a><small>${data.material}</small></div></div>${tac?capabilities():`${works()}
 <section id="services"><small class="label">Capabilities</small><h2>Services<span>.</span></h2>${data.services.map(([a,b],i)=>`<div class="row"><small>0${i+1}</small><h3>${a}</h3><p>${b}</p></div>`).join('')}<p><b>Toolkit</b> &nbsp; ${data.tools}</p></section>
-` }<section id="about">${photo}<div><small class="label">About the founder</small><h2>Mario Ruiz<span>.</span></h2><b>Founder & Lead Industrial Designer</b><p>${data.bio}</p><a class="primary" href="#resume">View résumé ${arrow}</a></div></section>
-<section id="contact"><small class="label">Contact · Ontario, Canada</small><h2>Let's talk<span>.</span></h2>${tac?'<p>Start with a general description of your project. Please keep confidential and controlled information out of email.</p>':'<p>For defence consultancy, field apparel and sewn equipment, <a class="division-link" href="tactical/">visit M33 Tactical</a>.</p>'}${mail()}</section>`}
+` }<section id="about">${photo}<div><small class="label">About Mario</small><h2>Mario Ruiz<span>.</span></h2><b>Industrial Designer &amp; Technical Product Developer</b><p>${data.bio}</p><a class="primary" href="#resume">View résumé ${arrow}</a></div></section>
+<section id="contact"><small class="label">Contact · Ontario, Canada</small><h2>Let's talk<span>.</span></h2>${tac?'<p>Start with a general description of your project. Please keep confidential and controlled information out of email.</p>':'<p>For defence consultancy, field apparel and sewn equipment, <a class="division-link" href="../">visit M33 Tactical</a>.</p>'}${mail()}</section>`}
 function resume(){
  const roles=experience.map(([date,title,company,general,special])=>`<article class="position"><small>${date}</small><h3>${title}</h3><b>${company}</b><p>${tac&&special?special:general}</p></article>`).join('');
  const schools=education.map(entry=>{const [program,school,years]=entry.split(' · ');return `<div class="school"><small>${years}</small><b>${program}</b><p>${school}</p></div>`}).join('');
- return `<section class="cv">
+ return `<section class="cv" id="resume">
  <div class="cv-bar"><small class="label">M33 ${data.name} / Résumé</small><button class="primary" id="print">Print / Save PDF ${doc}</button></div>
  <div class="profile">${photo}<div><h1>Mario Ruiz<span>.</span></h1>
  <h3>${tac?'Technical Product Developer · Defence Soft Goods':'Industrial Designer & Technical Product Developer'}</h3>
@@ -69,9 +71,10 @@ function resume(){
 }
 function render(){
  const parts=location.hash.slice(1).split('/');
- tac=tacticalEnabled&&(parts[0]==='tactical'||(pathTactical&&parts[0]!=='studio'));
+ tac=tacticalEnabled&&(parts[0]==='tactical'||(fieldDefault&&parts[0]!=='studio'));
  page=parts.at(-1)||'home';data=tac?tactical:studio;
  root.classList.toggle('tactical',tac);theme();menu(false);
+ $('#mode').setAttribute('aria-label',tac?'Switch to Design Studio':'Switch to Tactical');
  $('#mode').hidden=!tacticalEnabled;$('#mode').setAttribute('aria-pressed',tac);
  $('nav a[href="#portfolio"]').textContent=tac?'Capabilities':'Portfolio';
  $('nav a[href="#services"]').textContent=tac?'Process':'Services';
@@ -81,14 +84,14 @@ function render(){
  if($('#print'))$('#print').onclick=()=>window.print();
  document.querySelectorAll('.project').forEach(btn=>btn.onclick=()=>{const [name,category,brief,process]=data.work[btn.dataset.id];$('#detail').innerHTML=`<small class="label">${category}</small><h2 id="project-title">${name}</h2><p>${brief}</p><p>${process}</p>`;$('dialog').setAttribute('aria-labelledby','project-title');$('dialog').showModal()});
  const dest=document.getElementById(page);
- if(dest && page!=='home')dest.scrollIntoView();else window.scrollTo(0,0)
+ if(dest && page!=='home' && page!=='resume')dest.scrollIntoView();else window.scrollTo(0,0)
 }
 $('#close').onclick=()=>$('dialog').close();
 document.querySelectorAll('nav a').forEach(a=>a.dataset.page=a.hash.slice(1));
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();const id=a.hash.slice(1);if(id==='main')return $('#main').focus();menu(false);
- const hash='#'+(standalone?(tac?'tactical/':'studio/'):'')+id;
+ const hash='#'+(standalone||tac!==fieldDefault?(tac?'tactical/':'studio/'):'')+id;
  if((id==='resume')!==(page==='resume')){history.pushState({},'',hash);render();$('#main').focus({preventScroll:true})}
- else{history.pushState({},'',hash);page=id;document.querySelectorAll('nav a').forEach(el=>el.setAttribute('aria-current',el.dataset.page===page?'page':'false'));const dest=document.getElementById(id);if(dest)dest.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});else window.scrollTo(0,0)}
+ else{history.pushState({},'',hash);page=id;document.querySelectorAll('nav a').forEach(el=>el.setAttribute('aria-current',el.dataset.page===page?'page':'false'));const dest=document.getElementById(id);if(id==='home')window.scrollTo(0,0);else if(dest)dest.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});else window.scrollTo(0,0)}
 });
-$('#mode').onclick=()=>{if(standalone){location.hash=(tac?'studio/':'tactical/')+page}else location.href=(tac?'../':'tactical/')+'#'+page};
+$('#mode').onclick=()=>{if(standalone){location.hash=(tac?'studio/':'tactical/')+page}else location.href=asset+(tac?'studio/':'')+'#'+page};
 window.onpopstate=render;render();
