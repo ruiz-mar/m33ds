@@ -11,7 +11,7 @@ const studio = {
   ['Folded felt lighting','Architectural textiles','At Ezobord and Ayrsonics, I led the development of modular acoustic lighting. A flat sheet of PET felt folded into a shade around an LED assembly and custom mounting brackets.','I modelled the brackets, laid out the felt components for CNC cutting and tested physical folds on the production floor to check how the shade held its shape.']
  ],
  services:[['Industrial design','Sketches, form studies, material selection and 3D CAD for new products.'],['Product development','Prototyping, supplier coordination, design for manufacture and production drawings.'],['Apparel & soft goods','Material and hardware selection, digital pattern development, sample reviews and technical packs for sewn products.'],['Design consulting','We use AI to automate routine tasks and explore design options. Our designers check the results and make every final design decision.']],
- summary:'As founder and lead industrial designer at M33 Design Studio, I draw on experience in automotive manufacturing, architectural products and defence textiles to connect CAD and prototyping with production documentation.',
+ summary:'I run M33 Design Studio in Ontario. My six years in design and manufacturing span defence textiles, industrial felt and automotive products. I work with clients, suppliers and production teams to turn specifications into samples and simplify assembly.',
  tools:'Rhino · SolidWorks · AutoCAD · KeyShot · Blender · Adobe Creative Cloud · CLO 3D'
 };
 const tactical = {
@@ -28,15 +28,40 @@ const tactical = {
  ['Testing & quality support','Plan checks against agreed requirements. Coordinate seam, leak and environmental testing, document results and track issues through retesting.','Test plan, results summary and corrective action log'],
  ['Manufacturing support','Prepare production information and work with operators to resolve assembly problems during the transition from sample to production.','Technical packs, cut layouts and inspection checklists']
  ],
- summary:'As founder and lead industrial designer at M33 Design Studio, I coordinate sourcing, prototype builds and testing with engineering, sewing and quality teams, then translate sample findings into revised drawings, cut layouts and production instructions.',
- tools:'AutoCAD · CLO 3D · Lectra · Rhino · SolidWorks · Technical packs · Bills of materials · Production layouts'
+ summary:'I run M33 Design Studio in Ontario. My six years in design and manufacturing span defence textiles, industrial felt and automotive products. I work with clients, suppliers and production teams to turn specifications into samples and simplify assembly.',
+ tools:'AutoCAD · CLO 3D · Gerber AccuMark · Rhino · SolidWorks · Technical packs · Bills of materials · Production layouts'
 };
 const experience=[
- ['Feb – Nov 2026','Product Developer, Defence Projects','Tulmar Safety Systems','Developed sewn products from concept to production. Coordinated suppliers, prototypes, testing and manufacturing documentation.','Translated requirements into patterns, bills of materials and technical documents. Worked with sewing, quality and engineering teams on samples, seam testing and environmental validation.'],
- ['Apr 2024 – Feb 2026','Industrial Designer & Product Developer, Freelance','M33 Design Studio','Advised startups and manufacturers on product design, materials and cost. Created prototypes, CNC files and AI-assisted design workflows.','Explored carry products and outerwear with digital patterns and CLO prototypes. Developed modular equipment concepts in SolidWorks and Rhino.'],
- ['Apr 2023 – Apr 2024','Lead Industrial Designer, New Product Development','Ezobord and Ayrsonics','Led development of modular acoustic and lighting systems using PET felt, LEDs and custom brackets. Prepared CAD models and nested CNC layouts.','Studied drape, folding and tension in PET and wool felt. Developed patterned lighting shades and tested prototypes on the production floor.'],
- ['May 2020 – Apr 2023','CAD Designer, Manufacturing & Fabrication','Magna International','Prepared drawings, layouts and cut files for automotive production. Resolved fit issues with operators and supported traceability and quality processes.'],
- ['2008 – 2020','Earlier roles','Design, instruction and operations','Worked across merchandising, visualization, design software instruction and product development.']
+ [
+  "Apr 2024 to Present",
+  "Industrial Designer & Product Developer",
+  "M33 Design Studio · Independent Consultant",
+  "I help clients choose materials, plan prototypes and prepare products for manufacturing. I use CLO for outerwear and carry equipment and prepare CAD drawings and CNC cutting files."
+ ],
+ [
+  "Feb to Nov 2026",
+  "Product Developer, Defence Projects",
+  "Tulmar Safety Systems",
+  "Designed sewn equipment, prepared tech packs and revised Eastman cutting layouts to reduce waste. Completed practical sewing training and worked with operators to simplify stitching and RF welding."
+ ],
+ [
+  "Apr 2023 to Apr 2024",
+  "Lead Industrial Designer, New Product Development",
+  "Ezobord and Ayrsonics",
+  "Developed PET felt acoustic and lighting systems from prototype to production. Tested materials and refined cutting layouts and assembly methods."
+ ],
+ [
+  "May 2020 to Apr 2023",
+  "CAD Designer, Manufacturing & Fabrication",
+  "Magna International",
+  "Prepared AutoCAD drawings and production cutting files. Resolved fit and fabrication issues with engineers and operators."
+ ],
+ [
+  "2008 to 2020",
+  "Earlier roles",
+  "AWIN Group, C4P Inc., Sheridan College and Toyota TMMC",
+  "Worked in product development, design software instruction, visualization and operations."
+ ]
 ];
 const development = {
   title: 'Digital pattern engineering & fit',

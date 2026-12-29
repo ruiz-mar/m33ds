@@ -53,11 +53,11 @@ function resume(){
  const roles=experience.map(([date,title,company,general,special])=>`<article class="position"><small>${date}</small><h3>${title}</h3><b>${company}</b><p>${tac&&special?special:general}</p></article>`).join('');
  const schools=education.map(entry=>{const [program,school,years]=entry.split(' · ');return `<div class="school"><small>${years}</small><b>${program}</b><p>${school}</p></div>`}).join('');
  return `<section class="cv" id="resume">
- <div class="cv-bar"><small class="label">M33 ${data.name} / Résumé</small><button class="primary" id="print">Print / Save PDF ${doc}</button></div>
+ <div class="cv-bar"><small class="label">M33 ${data.name} / Résumé</small><a class="primary" href="${asset}assets/Mario-Ruiz-Technical-Textiles.pdf" download>Download résumé (PDF) ${doc}</a><button id="print">Print</button></div>
  <div class="profile">${photo}<div><h1>Mario Ruiz<span>.</span></h1>
- <h3>${tac?'Technical Product Developer · Defence Soft Goods':'Industrial Designer & Technical Product Developer'}</h3>
+ <h3>Technical Product Developer | Industrial Designer</h3>
  <p>${data.summary}</p>
- <div class="contacts">${mail()}<a href="tel:+14378783936">437 878 3936</a><a href="https://www.linkedin.com/in/marioruiz3d/">LinkedIn</a></div></div></div>
+ <div class="contacts"><a href="mailto:mario@m33ds.com">mario@m33ds.com</a><a href="tel:+14378783936">437 878 3936</a><a href="https://www.linkedin.com/in/marioruiz3d/">LinkedIn</a></div></div></div>
  <div class="cv-columns"><div><h2>Experience<span>.</span></h2>${roles}</div>
  <aside><h2>Expertise<span>.</span></h2><p>${tac?'Defence textiles, supplier coordination, sample testing and production documentation.':'Product design, material selection, digital prototyping and design for manufacture.'}</p>
  <h3>Toolkit</h3><ul class="tools">${data.tools.split(' · ').map(t=>'<li>'+t+'</li>').join('')}</ul>
