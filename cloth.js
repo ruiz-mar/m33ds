@@ -53,7 +53,7 @@ buttons.forEach((b,i)=>b.onclick=()=>{
  document.querySelector('#name').textContent=['Ripstop','Twill','Plain weave'][i];
  document.querySelector('.caption small').textContent='0'+(i+1)+' / 03';render()
 });
-let timer;new ResizeObserver(()=>{clearTimeout(timer);timer=setTimeout(render,70)}).observe(c.parentNode);
+let timer;new IntersectionObserver(([entry],observer)=>{if(entry.isIntersecting){observer.disconnect();new ResizeObserver(()=>{clearTimeout(timer);timer=setTimeout(render,70)}).observe(c.parentNode)}},{rootMargin:"250px"}).observe(c);
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
  c.onpointermove=e=>c.style.filter='brightness('+(1.15-.25*e.offsetY/c.clientHeight)+')';
  c.onpointerleave=()=>c.style.filter='';
